@@ -21,7 +21,6 @@ export default function Home() {
   const [cos, setCos] = useState('0.79');
   const [startRatio, setStartRatio] = useState('6');
   const [showExtra, setShowExtra] = useState(false);
-  const [calculated, setCalculated] = useState(true);
   const [error, setError] = useState('');
 
   const result = useMemo(() => {
@@ -44,11 +43,11 @@ export default function Home() {
   const applyPreset = () => {
     setQuery(preset.name); setPower(String(preset.power)); setVoltage(String(preset.voltage));
     setFrequency(String(preset.frequency)); setPoles(String(preset.poles)); setSpeed(String(preset.speed));
-    setEta(String(preset.eta)); setCos(String(preset.cos)); setMode('power'); setCalculated(false);
+    setEta(String(preset.eta)); setCos(String(preset.cos)); setMode('power');
   };
   const calculate = () => {
-    if (!result) { setError('Проверьте значения: мощность, ток, напряжение и частота должны быть больше нуля; КПД и cos φ — от 0 до 1.'); setCalculated(false); return; }
-    setError(''); setCalculated(true);
+    if (!result) { setError('Проверьте значения: мощность, ток, напряжение и частота должны быть больше нуля; КПД и cos φ — от 0 до 1.'); return; }
+    setError(''); 
   };
   const reset = () => {
     setMode('power'); setQuery(''); setPower('11'); setCurrent('24.18'); setVoltage('380');
@@ -77,7 +76,7 @@ export default function Home() {
         <button className="advanced" onClick={()=>setShowExtra(!showExtra)}>{showExtra?'Скрыть примечание':'Дополнительные параметры'}<span>{showExtra?<Minus size={16}/>:<Plus size={16}/>}</span></button>{showExtra&&<p className="note">Кратность пускового тока является оценкой. Фактическое значение зависит от двигателя и схемы пуска — для точного расчёта используйте паспортные данные.</p>}
         {error&&<p className="error">{error}</p>}<div className="actions"><button className="primary" onClick={calculate}>Рассчитать параметры <ArrowRight size={17} /></button><button className="reset" onClick={reset}>Сбросить</button></div>
       </section>
-      <aside className="results"><div className="card-heading"><div><span className="number light">02</span><h3>Результат</h3></div><span className="result-symbol"><Activity size={20} strokeWidth={1.7} /></span></div>{result&&calculated?<><div className="main-result"><small><Activity size={13} /> НОМИНАЛЬНЫЙ ТОК</small><strong>{fmt(result.i)} <i>А</i></strong><span>Расчётное значение при {fmt(Number(voltage),0)} В</span></div><div className="result-rows"><Result label="Мощность на валу" value={fmt(result.pOut)+' кВт'}/><Result label="Потребляемая мощность" value={fmt(result.pIn)+' кВт'}/><Result label="Номинальный момент" value={result.torque===null?'—':fmt(result.torque)+' Н·м'}/><Result label="Синхронная скорость" value={fmt(result.nSync,0)+' об/мин'}/><Result label="Скольжение" value={result.slip===null?'—':fmt(result.slip)+' %'}/><Result label="Оценка пускового тока" value={result.startI===null?'—':fmt(result.startI)+' А'}/></div><p className="success"><Check size={15} /> Расчёт выполнен по введённым параметрам.</p></>:<div className="empty"><b><Calculator size={27} strokeWidth={1.6} /></b><h4>Здесь появится результат</h4><p>Заполните параметры двигателя и нажмите «Рассчитать параметры».</p></div>}<p className="disclaimer">Расчёт носит справочный характер. Для проектирования и выбора защитной аппаратуры сверяйте результаты с паспортом двигателя и нормативной документацией.</p></aside></div>
+      <aside className="results"><div className="card-heading"><div><span className="number light">02</span><h3>Результат</h3></div><span className="result-symbol"><Activity size={20} strokeWidth={1.7} /></span></div>{result?<><div className="main-result"><small><Activity size={13} /> НОМИНАЛЬНЫЙ ТОК</small><strong>{fmt(result.i)} <i>А</i></strong><span>Расчётное значение при {fmt(Number(voltage),0)} В</span></div><div className="result-rows"><Result label="Мощность на валу" value={fmt(result.pOut)+' кВт'}/><Result label="Потребляемая мощность" value={fmt(result.pIn)+' кВт'}/><Result label="Номинальный момент" value={result.torque===null?'—':fmt(result.torque)+' Н·м'}/><Result label="Синхронная скорость" value={fmt(result.nSync,0)+' об/мин'}/><Result label="Скольжение" value={result.slip===null?'—':fmt(result.slip)+' %'}/><Result label="Оценка пускового тока" value={result.startI===null?'—':fmt(result.startI)+' А'}/></div><p className="success"><Check size={15} /> Расчёт выполнен по введённым параметрам.</p></>:<div className="empty"><b><Calculator size={27} strokeWidth={1.6} /></b><h4>Здесь появится результат</h4><p>Заполните параметры двигателя и нажмите «Рассчитать параметры».</p></div>}<p className="disclaimer">Расчёт носит справочный характер. Для проектирования и выбора защитной аппаратуры сверяйте результаты с паспортом двигателя и нормативной документацией.</p></aside></div>
     </section>
     <section className="formulas" id="formulas"><div><div className="eyebrow dark">ПРИНЦИП РАСЧЁТА</div><h2>Понятные формулы.<br/><em>Прозрачный результат.</em></h2></div><div className="formula-list"><Result label="Номинальный ток" value="I = P₂ / (√3 · U · η · cos φ)"/><Result label="Момент на валу" value="M = 9550 · P₂ / n"/><Result label="Синхронная скорость" value="nₛ = 120 · f / 2p"/><Result label="Скольжение" value="s = (nₛ − n) / nₛ · 100%"/></div></section>
     <footer><a className="brand" href="#top"><span className="brand-icon">Z</span> ZoloCalc<span className="blue">.</span></a><span>Инструмент для предварительных инженерных расчётов</span><a href="#top">Наверх <ArrowUp size={15} /></a></footer>
