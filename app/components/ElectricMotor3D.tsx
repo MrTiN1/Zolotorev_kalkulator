@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, Waves } from "lucide-react";
 
-type Props = { powerKw: number; torqueNm: number | null; rpm: number };
+type Props = { powerKw: number; torqueNm: number | null; rpm: number; synchronousRpm: number; slipPercent: number | null };
 
-export default function ElectricMotor3D({ powerKw, torqueNm, rpm }: Props) {
+export default function ElectricMotor3D({ powerKw, torqueNm, rpm, synchronousRpm, slipPercent }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const live = useRef({ rpm, powerKw, torqueNm });
@@ -61,11 +61,11 @@ export default function ElectricMotor3D({ powerKw, torqueNm, rpm }: Props) {
       ring(half,outer,"#64748b","rgba(15,23,42,.68)",w,h);
       ring(half,inner,"#334155","rgba(2,6,23,.72)",w,h);
       for(let i=0;i<18;i++){const a=i/18*Math.PI*2,x=Math.cos(a)*(outer+3),y=Math.sin(a)*(outer+3);line({x,y,z:-half},{x,y,z:half},2,"rgba(148,163,184,.48)",w,h);}
-      for(let i=0;i<12;i++){const a=i/12*Math.PI*2,x=Math.cos(a)*97,y=Math.sin(a)*97,pulse=.5+.5*Math.cos(a*2-s.field),color=`rgba(245,158,11,${.42+pulse*.55})`;line({x,y,z:-half*.9},{x,y,z:half*.9},6,color,w,h);const p=project(x,y,-half*.9,w,h);ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(3,7*p.scale),0,Math.PI*2);ctx.fill();}
-      ring(half*.83,rotor,"#0ea5e9","rgba(14,116,144,.48)",w,h);
+      const phaseColors=["#f59e0b","#fb7185","#a78bfa"];\n      for(let i=0;i<12;i++){const a=i/12*Math.PI*2,x=Math.cos(a)*97,y=Math.sin(a)*97,phase=i%3,phaseAngle=phase*2*Math.PI/3,pulse=.35+.65*(.5+.5*Math.cos(s.field-phaseAngle)),color=phaseColors[phase];ctx.globalAlpha=.35+pulse*.65;line({x,y,z:-half*.9},{x,y,z:half*.9},6,color,w,h);const p=project(x,y,-half*.9,w,h);ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(3,7*p.scale),0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
+      ring(half*.83,rotor,"#0ea5e9","rgba(14,116,144,.48)",w,h);\n      // Короткозамыкающие кольца беличьей клетки\n      ring(half*.84,rotor*.91,"#7dd3fc","rgba(56,189,248,.08)",w,h);
       for(let i=0;i<14;i++){const a=s.angle+i/14*Math.PI*2,x=Math.cos(a)*rotor*.78,y=Math.sin(a)*rotor*.78;line({x,y,z:-half*.84},{x,y,z:half*.84},3.2,"#38bdf8",w,h);}
       for(let i=0;i<4;i++){const a=s.angle+i*Math.PI/2;line({x:Math.cos(a)*12,y:Math.sin(a)*12,z:-half*.84},{x:Math.cos(a)*rotor,y:Math.sin(a)*rotor,z:-half*.84},2.5,i%2?"#34d399":"#bae6fd",w,h);}
-      ring(-half*.84,rotor,"#38bdf8","rgba(15,23,42,.72)",w,h);
+      ring(-half*.84,rotor,"#38bdf8","rgba(15,23,42,.72)",w,h);\n      ring(-half*.84,rotor*.91,"#7dd3fc","rgba(56,189,248,.06)",w,h);
       line({x:0,y:0,z:-half-52},{x:0,y:0,z:half+35},9,"#cbd5e1",w,h);
       ring(-half-52,10,"#e2e8f0","#94a3b8",w,h);
       if(ctl.flux){const x=Math.cos(s.field)*68,y=Math.sin(s.field)*68;line({x:0,y:0,z:-half-12},{x,y,z:-half-12},3.5,"#34d399",w,h);const p=project(x,y,-half-12,w,h);ctx.fillStyle="#34d399";ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fill();}
@@ -84,8 +84,8 @@ export default function ElectricMotor3D({ powerKw, torqueNm, rpm }: Props) {
   const shownPower = live.current.powerKw > 0 ? live.current.powerKw : powerKw;
   const shownTorque = live.current.torqueNm ?? torqueNm ?? (shownPower*9550/Math.max(shownRpm,1));
   return <section className="motor3d-card" aria-label="Интерактивная 3D-модель асинхронного электродвигателя">
-    <header className="motor3d-head"><div><h2>3D-модель электродвигателя</h2><p>Ротор · статор · вращающееся магнитное поле</p></div><div className="motor3d-badges"><span>{shownPower.toFixed(1)} кВт</span><span>{shownTorque.toFixed(1)} Н·м</span><span>{(reverse?-shownRpm:shownRpm)} об/мин</span></div></header>
-    <div className="motor3d-canvas" ref={wrapRef}><canvas ref={canvasRef}/><div className="motor3d-legend"><span><i className="coil"/>Обмотки статора</span><span><i className="rotor-dot"/>Ротор</span><span><i className="field-dot"/>Магнитное поле</span></div><small className="motor3d-hint">Потяните, чтобы повернуть · Колесо — масштаб</small></div>
+    <header className="motor3d-head"><div><h2>3D-модель электродвигателя</h2><p>Ротор · статор · вращающееся магнитное поле</p></div><div className="motor3d-badges"><span>{shownPower.toFixed(1)} кВт</span><span>{shownTorque.toFixed(1)} Н·м</span><span>{(reverse?-shownRpm:shownRpm)} об/мин</span><span>nₛ {synchronousRpm.toFixed(0)}</span><span>s {slipPercent === null ? "—" : `${slipPercent.toFixed(2)}%`}</span></div></header>
+    <div className="motor3d-canvas" ref={wrapRef}><canvas ref={canvasRef}/><div className="motor3d-legend"><span><i className="phase-a"/>Фаза A</span><span><i className="phase-b"/>Фаза B</span><span><i className="phase-c"/>Фаза C</span><span><i className="rotor-dot"/>Бел. клетка ротора</span><span><i className="field-dot"/>Поле</span></div><small className="motor3d-hint">Потяните, чтобы повернуть · Колесо — масштаб</small></div>
     <div className="motor3d-controls"><label><span>Обороты ротора <b>{reverse?-shownRpm:shownRpm} об/мин</b></span><input type="range" min="100" max="6000" step="50" value={shownRpm} onChange={e=>setShownRpm(Number(e.target.value))}/></label><label><span>Автоповорот камеры <b>{spin.toFixed(2)}×</b></span><input type="range" min="0" max="1.5" step=".05" value={spin} onChange={e=>setSpin(Number(e.target.value))}/></label><div className="motor3d-buttons"><button className={flux?"on":""} onClick={()=>setFlux(!flux)}><Waves size={14}/> Поле {flux?"ВКЛ":"ВЫКЛ"}</button><button className={reverse?"on":""} onClick={()=>setReverse(!reverse)}><RotateCcw size={14}/> Реверс</button><button className={paused?"on":""} onClick={()=>setPaused(!paused)}>{paused?<Play size={14}/>:<Pause size={14}/>} {paused?"Пуск":"Пауза"}</button></div></div>
   </section>;
 }
