@@ -20,6 +20,7 @@ export default function ElectricMotor3D({ powerKw, torqueNm, rpm }: Props) {
   useEffect(() => {
     if (rpm) setShownRpm(Math.max(100, Math.min(6000, Math.abs(rpm))));
   }, [rpm]);
+  useEffect(() => { controls.current = { shownRpm, spin, flux, reverse, paused }; }, [shownRpm, spin, flux, reverse, paused]);
 
   useEffect(() => {
     const canvas = canvasRef.current, wrap = wrapRef.current;
@@ -51,9 +52,10 @@ export default function ElectricMotor3D({ powerKw, torqueNm, rpm }: Props) {
     };
     const render = (now:number) => {
       const dt=Math.min(.05,(now-s.last)/1000);s.last=now;
-      const r=wrap.getBoundingClientRect(),w=r.width,h=r.height, values=live.current;
-      if(!paused){const direction=reverse?-1:1, speed=(shownRpm/60)*Math.PI*2*.18*direction;s.angle=(s.angle+speed*dt)%(Math.PI*2);s.field=(s.field+speed*1.15*dt)%(Math.PI*2);}
-      if(!s.dragging&&spin>0)s.yaw+=spin*dt*.65;
+      const r=wrap.getBoundingClientRect(),w=r.width,h=r.height;
+      const ctl=controls.current;
+      if(!ctl.paused){const direction=ctl.reverse?-1:1, speed=(ctl.shownRpm/60)*Math.PI*2*.18*direction;s.angle=(s.angle+speed*dt)%(Math.PI*2);s.field=(s.field+speed*1.15*dt)%(Math.PI*2);}
+      if(!s.dragging&&ctl.spin>0)s.yaw+=ctl.spin*dt*.65;
       ctx.clearRect(0,0,w,h);
       const outer=112,inner=82,rotor=54,half=76;
       ring(half,outer,"#64748b","rgba(15,23,42,.68)",w,h);
