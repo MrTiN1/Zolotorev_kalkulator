@@ -103,3 +103,31 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .ascii-engine-foot{padding-top:13px;border-top:1px solid #ffffff17;color:#789ab9;font-size:8px}
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:32px}.ascii-engine-wrap{max-width:560px;width:100%;margin:0 auto}.ascii-engine{font-size:clamp(9px,1.6vw,12px)}}
 @media(max-width:620px){.hero{display:grid;padding:48px 18px 34px;gap:28px}.ascii-engine-wrap{padding:18px 8px 13px}.ascii-engine{font-size:clamp(6.7px,1.78vw,10px);margin:17px 0}.ascii-engine-label{font-size:8px}}
+
+
+/* Interactive asynchronous motor model */
+.hero{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:30px}
+.motor3d-card{min-width:0;overflow:hidden;border:1px solid #ffffff24;border-radius:15px;background:linear-gradient(145deg,#0d192b,#080e19);box-shadow:0 24px 55px #06142655;color:#e2e8f0}
+.motor3d-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 18px;background:#111d30;border-bottom:1px solid #ffffff12}
+.motor3d-head h2{margin:0 0 4px;font-size:14px;letter-spacing:-.2px;color:#f8fafc}
+.motor3d-head p{margin:0;color:#91a4bc;font-size:10px}
+.motor3d-badges{display:flex;gap:6px;flex-wrap:wrap}
+.motor3d-badges span{padding:5px 8px;border:1px solid #38bdf833;border-radius:999px;background:#38bdf817;color:#9bdcff;font:10px 'DM Mono',monospace;white-space:nowrap}
+.motor3d-canvas{height:365px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#152844 0%,#080e19 78%);cursor:grab;touch-action:none;user-select:none}
+.motor3d-canvas:active{cursor:grabbing}
+.motor3d-canvas canvas{display:block;width:100%;height:100%}
+.motor3d-legend{position:absolute;top:12px;left:12px;display:grid;gap:7px;padding:10px 11px;border:1px solid #ffffff18;border-radius:9px;background:#080e19c9;backdrop-filter:blur(8px);pointer-events:none}
+.motor3d-legend span{display:flex;align-items:center;gap:7px;color:#c5d2e1;font-size:9px}
+.motor3d-legend i{width:8px;height:8px;border-radius:50%;display:block}
+.motor3d-legend .coil{background:#f59e0b}.motor3d-legend .rotor-dot{background:#38bdf8}.motor3d-legend .field-dot{background:#34d399}
+.motor3d-hint{position:absolute;right:12px;bottom:10px;padding:5px 8px;border-radius:6px;background:#080e19b8;color:#8195ae;font-size:9px;pointer-events:none}
+.motor3d-controls{display:grid;grid-template-columns:1fr 1fr;gap:13px 20px;padding:15px 18px 17px;background:#101b2c;border-top:1px solid #ffffff12}
+.motor3d-controls label{display:grid;gap:8px;min-width:0}
+.motor3d-controls label>span{display:flex;justify-content:space-between;gap:8px;color:#9aabc0;font-size:10px}
+.motor3d-controls label b{color:#f1f5f9;font:10px 'DM Mono',monospace;white-space:nowrap}
+.motor3d-controls input{width:100%;accent-color:#38bdf8;cursor:pointer}
+.motor3d-buttons{grid-column:1/-1;display:flex;gap:7px}
+.motor3d-buttons button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;flex:1;padding:7px 8px;border:1px solid #38bdf83d;border-radius:7px;background:#38bdf814;color:#c5eaff;font:600 10px Manrope;cursor:pointer;transition:background .18s,border-color .18s}
+.motor3d-buttons button:hover,.motor3d-buttons button.on{background:#0284c7;border-color:#38bdf8;color:white}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:30px}.motor3d-card{width:100%;max-width:680px;margin:0 auto}.motor3d-canvas{height:390px}}
+@media(max-width:620px){.motor3d-head{padding:13px}.motor3d-head h2{font-size:13px}.motor3d-badges{gap:5px}.motor3d-badges span{font-size:9px;padding:5px 7px}.motor3d-canvas{height:310px}.motor3d-legend{top:9px;left:9px;padding:8px}.motor3d-legend span{font-size:8px}.motor3d-hint{font-size:8px;right:8px;bottom:8px}.motor3d-controls{padding:13px;gap:12px}.motor3d-controls label>span{font-size:9px}.motor3d-buttons{gap:5px}.motor3d-buttons button{font-size:9px;padding:7px 5px}}
