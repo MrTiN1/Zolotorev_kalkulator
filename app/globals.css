@@ -60,3 +60,35 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .primary{gap:7px}
  .formulas{padding:48px 22px}
 }
+
+
+/* Subtle motion system */
+@keyframes fade-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes soft-fade{from{opacity:0}to{opacity:1}}
+@keyframes result-pop{0%{opacity:0;transform:translateY(9px) scale(.99)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.hero-copy{animation:fade-up .75s cubic-bezier(.2,.7,.2,1) both}
+.workspace>.section-title{animation:fade-up .65s .08s cubic-bezier(.2,.7,.2,1) both}
+.form-card{animation:fade-up .7s .14s cubic-bezier(.2,.7,.2,1) both}
+.results{animation:fade-up .7s .22s cubic-bezier(.2,.7,.2,1) both}
+.formulas{animation:soft-fade .8s ease both}
+.form-card,.results,.search,.field input,.field select,.switch button,.quick button,.advanced,.primary,.reset,.topbar nav a,footer a{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease,opacity .22s ease}
+.primary:hover,.search button:hover{transform:translateY(-2px)}
+.primary:active,.search button:active,.reset:active,.switch button:active,.quick button:active{transform:translateY(1px) scale(.985)}
+.reset:hover,.advanced:hover{background:#f3f7fb;border-color:#c8d8e8;color:#1765b8}
+.quick button:hover{transform:translateY(-1px)}
+.switch button:hover:not(.active){background:#ffffffa8;color:#36516e}
+.topbar nav a:hover,footer>a:last-child:hover{color:#1765b8}
+.brand-icon{transition:transform .28s ease,box-shadow .28s ease}
+.brand:hover .brand-icon{transform:rotate(-7deg) scale(1.06);box-shadow:0 5px 14px #1765bd35}
+.main-result{animation:result-pop .42s cubic-bezier(.2,.7,.2,1) both}
+.result-rows .result-row{animation:soft-fade .35s ease both}
+.result-rows .result-row:nth-child(2){animation-delay:.04s}
+.result-rows .result-row:nth-child(3){animation-delay:.08s}
+.result-rows .result-row:nth-child(4){animation-delay:.12s}
+.result-rows .result-row:nth-child(5){animation-delay:.16s}
+.result-rows .result-row:nth-child(6){animation-delay:.20s}
+.result-rows .result-row:nth-child(7){animation-delay:.24s}
+.success{animation:soft-fade .45s .2s both}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
