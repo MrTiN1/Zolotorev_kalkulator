@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Search, ArrowUpRight, Activity, Check, Calculator, ArrowRight, ArrowUp, Plus, Minus } from 'lucide-react';
+import ElectricMotor3D from './components/ElectricMotor3D';
 
 type Mode = 'power' | 'current';
 const preset = { name: 'АИР132М4 · демонстрационный пример', power: 11, voltage: 380, frequency: 50, poles: 4, speed: 1450, eta: 0.875, cos: 0.79 };
@@ -58,17 +59,7 @@ export default function Home() {
 
   return <main className="shell">
     <header className="topbar"><a className="brand" href="#top"><span className="brand-icon">Z</span> ZoloCalc<span className="blue">.</span></a><nav><a href="#calculator">Калькулятор</a><a href="#formulas">Формулы</a></nav><span className="top-note"><i/> ИНЖЕНЕРНЫЙ ИНСТРУМЕНТ</span></header>
-    <section className="hero" id="top"><div className="hero-copy"><div className="eyebrow"><i/> ЭЛЕКТРОТЕХНИЧЕСКИЕ РАСЧЁТЫ</div><h1>Калькулятор<br/><em>электродвигателя</em></h1><p>Расчёт основных параметров трёхфазного асинхронного двигателя. Введите данные с шильдика или задайте характеристики вручную.</p><div className="hero-steps"><span><b>01</b> Введите параметры</span><span className="dash"/><span><b>02</b> Получите результат</span></div></div><div className="ascii-engine-wrap" aria-label="ASCII-изображение электродвигателя"><div className="ascii-engine-label">АСИНХРОННЫЙ ДВИГАТЕЛЬ <span>3~</span></div><pre className="ascii-engine">{`             ______________________
-        ____/  __________________  \\____
-   ____/     /  /              \\  \\     \\____
-  |________/__/________________\\__\\_________|
-  |        |  |  |  |  |  |  |  |  |          |
-  |________|__|__|__|__|__|__|__|__|__________|
-            \\______________________/
-                 ||||||||||||
-  ===============||||||||||||||================
-                 ||||||||||||
-`}</pre><div className="ascii-engine-foot"><span>ЭЛЕКТРОПРИВОД</span><span>50 Hz · 3 PH</span></div></div></section>
+    <section className="hero" id="top"><div className="hero-copy"><div className="eyebrow"><i/> ЭЛЕКТРОТЕХНИЧЕСКИЕ РАСЧЁТЫ</div><h1>Калькулятор<br/><em>электродвигателя</em></h1><p>Расчёт основных параметров трёхфазного асинхронного двигателя. Введите данные с шильдика или задайте характеристики вручную.</p><div className="hero-steps"><span><b>01</b> Введите параметры</span><span className="dash"/><span><b>02</b> Получите результат</span></div></div><ElectricMotor3D powerKw={result && calculated ? result.pOut : (Number(power) || 11)} torqueNm={result && calculated ? result.torque : null} rpm={Number(speed) || 1500} /></section>
     <section className="workspace" id="calculator"><div className="section-title"><div><div className="eyebrow dark">РАСЧЁТНЫЙ МОДУЛЬ</div><h2>Параметры двигателя</h2></div><span>ШАГ 01 <b>/</b> 02</span></div>
       <div className="layout"><section className="form-card"><div className="card-heading"><div><span className="number">01</span><h3>Исходные данные</h3></div><small>РУЧНОЙ ВВОД ИЛИ ПРЕСЕТ</small></div>
         <div className="preset"><label htmlFor="preset">Марка двигателя <small>необязательно</small></label><div className="search"><span className="search-icon"><Search size={17} strokeWidth={1.8} /></span><input id="preset" value={query} onChange={change(setQuery)} placeholder="Например, АИР132М4"/><button onClick={applyPreset}>Пример <ArrowUpRight size={15} /></button></div><p>Демонстрационный пример заполняет параметры автоматически. Для точного расчёта сверяйте значения с паспортом двигателя.</p></div>
