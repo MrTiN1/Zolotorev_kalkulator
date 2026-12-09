@@ -9,6 +9,7 @@ export default function ElectricMotor3D({ powerKw, torqueNm, rpm }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const live = useRef({ rpm, powerKw, torqueNm });
+  const controls = useRef({ shownRpm: Math.max(100, Math.min(6000, Math.abs(rpm) || 1500)), spin: 0.3, flux: true, reverse: false, paused: false });
   const [shownRpm, setShownRpm] = useState(Math.max(100, Math.min(6000, Math.abs(rpm) || 1500)));
   const [spin, setSpin] = useState(0.3);
   const [flux, setFlux] = useState(true);
@@ -65,7 +66,7 @@ export default function ElectricMotor3D({ powerKw, torqueNm, rpm }: Props) {
       ring(-half*.84,rotor,"#38bdf8","rgba(15,23,42,.72)",w,h);
       line({x:0,y:0,z:-half-52},{x:0,y:0,z:half+35},9,"#cbd5e1",w,h);
       ring(-half-52,10,"#e2e8f0","#94a3b8",w,h);
-      if(flux){const x=Math.cos(s.field)*68,y=Math.sin(s.field)*68;line({x:0,y:0,z:-half-12},{x,y,z:-half-12},3.5,"#34d399",w,h);const p=project(x,y,-half-12,w,h);ctx.fillStyle="#34d399";ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fill();}
+      if(ctl.flux){const x=Math.cos(s.field)*68,y=Math.sin(s.field)*68;line({x:0,y:0,z:-half-12},{x,y,z:-half-12},3.5,"#34d399",w,h);const p=project(x,y,-half-12,w,h);ctx.fillStyle="#34d399";ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fill();}
       ring(-half,outer,"#94a3b8","rgba(15,23,42,.08)",w,h);
       frame=requestAnimationFrame(render);
     };
@@ -76,7 +77,7 @@ export default function ElectricMotor3D({ powerKw, torqueNm, rpm }: Props) {
     const wheel=(e:WheelEvent)=>{e.preventDefault();s.zoom=Math.max(.55,Math.min(1.85,s.zoom*(e.deltaY>0?.92:1.08)));};
     wrap.addEventListener("pointerdown",down);wrap.addEventListener("pointermove",move);wrap.addEventListener("pointerup",up);wrap.addEventListener("pointercancel",up);wrap.addEventListener("wheel",wheel,{passive:false});
     return()=>{cancelAnimationFrame(frame);observer.disconnect();wrap.removeEventListener("pointerdown",down);wrap.removeEventListener("pointermove",move);wrap.removeEventListener("pointerup",up);wrap.removeEventListener("pointercancel",up);wrap.removeEventListener("wheel",wheel);};
-  }, [shownRpm, spin, flux, reverse, paused]);
+  }, []);
 
   const shownPower = live.current.powerKw > 0 ? live.current.powerKw : powerKw;
   const shownTorque = live.current.torqueNm ?? torqueNm ?? (shownPower*9550/Math.max(shownRpm,1));
