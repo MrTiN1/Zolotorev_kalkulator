@@ -92,3 +92,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* ASCII motor illustration in the hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);gap:38px;align-items:center}
+.ascii-engine-wrap{min-width:0;padding:24px 18px 17px;border:1px solid #ffffff20;border-radius:14px;background:linear-gradient(145deg,#ffffff0d,#071d331f);box-shadow:inset 0 1px #ffffff0b}
+.ascii-engine-label,.ascii-engine-foot{display:flex;justify-content:space-between;align-items:center;color:#8fb9df;font:9px 'DM Mono',monospace;letter-spacing:1.1px}
+.ascii-engine-label span{color:#70b2f0}
+.ascii-engine{margin:22px 0;color:#a8c9e6;font:clamp(8px,.86vw,12px)/1.55 'DM Mono',monospace;white-space:pre;overflow:hidden;text-align:center;text-shadow:0 0 18px #65a8e955}
+.ascii-engine-foot{padding-top:13px;border-top:1px solid #ffffff17;color:#789ab9;font-size:8px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:32px}.ascii-engine-wrap{max-width:560px;width:100%;margin:0 auto}.ascii-engine{font-size:clamp(9px,1.6vw,12px)}}
+@media(max-width:620px){.hero{display:grid;padding:48px 18px 34px;gap:28px}.ascii-engine-wrap{padding:18px 8px 13px}.ascii-engine{font-size:clamp(6.7px,1.78vw,10px);margin:17px 0}.ascii-engine-label{font-size:8px}}
