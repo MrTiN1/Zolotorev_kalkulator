@@ -1,16 +1,15 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Search, ArrowUpRight, Activity, Check, Calculator, ArrowRight, ArrowUp, Plus, Minus } from 'lucide-react';
+import { Activity, Check, Calculator, ArrowRight, ArrowUp, Plus, Minus } from 'lucide-react';
 import ElectricMotor3D from './components/ElectricMotor3D';
 
 type Mode = 'power' | 'current';
-const preset = { name: 'АИР132М4 · демонстрационный пример', power: 11, voltage: 380, frequency: 50, poles: 4, speed: 1450, eta: 0.875, cos: 0.79 };
+const preset = { power: 11, voltage: 380, frequency: 50, poles: 4, speed: 1450, eta: 0.875, cos: 0.79 };
 const fmt = (n: number, digits = 2) => Number.isFinite(n) ? n.toLocaleString('ru-RU', { minimumFractionDigits: digits, maximumFractionDigits: digits }) : '—';
 
 export default function Home() {
   const [mode, setMode] = useState<Mode>('power');
-  const [query, setQuery] = useState('');
   const [power, setPower] = useState('11');
   const [current, setCurrent] = useState('24.18');
   const [voltage, setVoltage] = useState('380');
@@ -41,7 +40,7 @@ export default function Home() {
   }, [mode, power, current, voltage, frequency, poles, speed, eta, cos, startRatio]);
 
   const applyPreset = () => {
-    setQuery(preset.name); setPower(String(preset.power)); setVoltage(String(preset.voltage));
+    setPower(String(preset.power)); setVoltage(String(preset.voltage));
     setFrequency(String(preset.frequency)); setPoles(String(preset.poles)); setSpeed(String(preset.speed));
     setEta(String(preset.eta)); setCos(String(preset.cos)); setMode('power');
   };
@@ -50,7 +49,7 @@ export default function Home() {
     setError(''); 
   };
   const reset = () => {
-    setMode('power'); setQuery(''); setPower('11'); setCurrent('24.18'); setVoltage('380');
+    setMode('power'); setPower('11'); setCurrent('24.18'); setVoltage('380');
     setFrequency('50'); setPoles('4'); setSpeed('1450'); setEta('0.875'); setCos('0.79');
     setStartRatio('6'); setShowExtra(false); setError(''); 
   };
@@ -61,7 +60,7 @@ export default function Home() {
     <section className="hero" id="top"><div className="hero-copy"><div className="eyebrow"><i/> ЭЛЕКТРОТЕХНИЧЕСКИЕ РАСЧЁТЫ</div><h1>Калькулятор<br/><em>электродвигателя</em></h1><p>Расчёт основных параметров трёхфазного асинхронного двигателя. Введите данные с шильдика или задайте характеристики вручную.</p><div className="hero-steps"><span><b>01</b> Введите параметры</span><span className="dash"/><span><b>02</b> Получите результат</span></div></div><ElectricMotor3D powerKw={result ? result.pOut : (Number(power) || 11)} torqueNm={result ? result.torque : null} rpm={Number(speed) || 1500} synchronousRpm={result?.nSync ?? (120 * Number(frequency) / Number(poles))} slipPercent={result?.slip ?? null} /></section>
     <section className="workspace" id="calculator"><div className="section-title"><div><div className="eyebrow dark">РАСЧЁТНЫЙ МОДУЛЬ</div><h2>Параметры двигателя</h2></div><span>ШАГ 01 <b>/</b> 02</span></div>
       <div className="layout"><section className="form-card"><div className="card-heading"><div><span className="number">01</span><h3>Исходные данные</h3></div><small>РУЧНОЙ ВВОД ИЛИ ПРЕСЕТ</small></div>
-        <div className="preset"><label htmlFor="preset">Марка двигателя <small>необязательно</small></label><div className="search"><span className="search-icon"><Search size={17} strokeWidth={1.8} /></span><input id="preset" value={query} onChange={change(setQuery)} placeholder="Например, АИР132М4"/><button onClick={applyPreset}>Пример <ArrowUpRight size={15} /></button></div><p>Демонстрационный пример заполняет параметры автоматически. Для точного расчёта сверяйте значения с паспортом двигателя.</p></div>
+        <div className="preset"><div className="preset-action"><span>ДЕМОНСТРАЦИОННЫЕ ДАННЫЕ</span><button onClick={applyPreset}>Загрузить пример <ArrowRight size={15} /></button></div><p>Кнопка заполняет параметры типовым примером. Для точного расчёта сверяйте значения с паспортом двигателя.</p></div>
         <div className="separator"/><label className="label">Способ ввода</label><div className="switch"><button className={mode==='power'?'active':''} onClick={()=>{setMode('power');}}>По мощности <small>кВт</small></button><button className={mode==='current'?'active':''} onClick={()=>{setMode('current');}}>По току <small>А</small></button></div>
         <div className="subhead">ПАРАМЕТРЫ ДВИГАТЕЛЯ</div><div className="fields">
           <div className="field wide"><label htmlFor="main">{mode==='power'?'Мощность на валу P₂':'Номинальный ток I'} <small>{mode==='power'?'кВт':'А'}</small></label><input id="main" className="main-input" type="number" min="0" step="any" value={mode==='power'?power:current} onChange={change(mode==='power'?setPower:setCurrent)}/><div className="quick">{(mode==='power'?['0.55','1.1','2.2','4','7.5','11','22','45','90']:['1.2','2.5','4.8','8.6','15','24','42','85']).map(v=><button key={v} className={(mode==='power'?power:current)===v?'selected':''} onClick={()=>{mode==='power'?setPower(v):setCurrent(v);}}>{v.replace('.',',')}</button>)}</div></div>
