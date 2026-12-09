@@ -61,11 +61,15 @@ export default function ElectricMotor3D({ powerKw, torqueNm, rpm, synchronousRpm
       ring(half,outer,"#64748b","rgba(15,23,42,.68)",w,h);
       ring(half,inner,"#334155","rgba(2,6,23,.72)",w,h);
       for(let i=0;i<18;i++){const a=i/18*Math.PI*2,x=Math.cos(a)*(outer+3),y=Math.sin(a)*(outer+3);line({x,y,z:-half},{x,y,z:half},2,"rgba(148,163,184,.48)",w,h);}
-      const phaseColors=["#f59e0b","#fb7185","#a78bfa"];\n      for(let i=0;i<12;i++){const a=i/12*Math.PI*2,x=Math.cos(a)*97,y=Math.sin(a)*97,phase=i%3,phaseAngle=phase*2*Math.PI/3,pulse=.35+.65*(.5+.5*Math.cos(s.field-phaseAngle)),color=phaseColors[phase];ctx.globalAlpha=.35+pulse*.65;line({x,y,z:-half*.9},{x,y,z:half*.9},6,color,w,h);const p=project(x,y,-half*.9,w,h);ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(3,7*p.scale),0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
-      ring(half*.83,rotor,"#0ea5e9","rgba(14,116,144,.48)",w,h);\n      // Короткозамыкающие кольца беличьей клетки\n      ring(half*.84,rotor*.91,"#7dd3fc","rgba(56,189,248,.08)",w,h);
+      const phaseColors=["#f59e0b","#fb7185","#a78bfa"];
+      for(let i=0;i<12;i++){const a=i/12*Math.PI*2,x=Math.cos(a)*97,y=Math.sin(a)*97,phase=i%3,phaseAngle=phase*2*Math.PI/3,pulse=.35+.65*(.5+.5*Math.cos(s.field-phaseAngle)),color=phaseColors[phase];ctx.globalAlpha=.35+pulse*.65;line({x,y,z:-half*.9},{x,y,z:half*.9},6,color,w,h);const p=project(x,y,-half*.9,w,h);ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(3,7*p.scale),0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
+      ring(half*.83,rotor,"#0ea5e9","rgba(14,116,144,.48)",w,h);
+      // Короткозамыкающие кольца беличьей клетки
+      ring(half*.84,rotor*.91,"#7dd3fc","rgba(56,189,248,.08)",w,h);
       for(let i=0;i<14;i++){const a=s.angle+i/14*Math.PI*2,x=Math.cos(a)*rotor*.78,y=Math.sin(a)*rotor*.78;line({x,y,z:-half*.84},{x,y,z:half*.84},3.2,"#38bdf8",w,h);}
       for(let i=0;i<4;i++){const a=s.angle+i*Math.PI/2;line({x:Math.cos(a)*12,y:Math.sin(a)*12,z:-half*.84},{x:Math.cos(a)*rotor,y:Math.sin(a)*rotor,z:-half*.84},2.5,i%2?"#34d399":"#bae6fd",w,h);}
-      ring(-half*.84,rotor,"#38bdf8","rgba(15,23,42,.72)",w,h);\n      ring(-half*.84,rotor*.91,"#7dd3fc","rgba(56,189,248,.06)",w,h);
+      ring(-half*.84,rotor,"#38bdf8","rgba(15,23,42,.72)",w,h);
+      ring(-half*.84,rotor*.91,"#7dd3fc","rgba(56,189,248,.06)",w,h);
       line({x:0,y:0,z:-half-52},{x:0,y:0,z:half+35},9,"#cbd5e1",w,h);
       ring(-half-52,10,"#e2e8f0","#94a3b8",w,h);
       if(ctl.flux){const x=Math.cos(s.field)*68,y=Math.sin(s.field)*68;line({x:0,y:0,z:-half-12},{x,y,z:-half-12},3.5,"#34d399",w,h);const p=project(x,y,-half-12,w,h);ctx.fillStyle="#34d399";ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fill();}
